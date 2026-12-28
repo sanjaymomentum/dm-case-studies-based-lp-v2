@@ -482,7 +482,7 @@ button,input,select{font-family:inherit}
 .csz{position:absolute;inset:0;overflow:hidden;border-radius:12px;background:#F1F1F1;transition:transform .15s ease-out}
 .csz img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .csz::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#010f2b,rgba(1,15,43,0) 33.6%);opacity:0;transition:opacity .15s ease-out}
-.csa{position:absolute;top:20px;right:20px;z-index:1;display:grid;place-items:center;width:48px;height:48px;border:1.5px solid #fff;border-radius:50%;color:#fff;opacity:0;transition:opacity .15s ease-out}
+.csa{position:absolute;top:20px;right:20px;z-index:1;display:grid;place-items:center;width:48px;height:48px;border:0;border-radius:50%;background:#fff;color:#010f2b;opacity:0;transition:opacity .15s ease-out}
 /* the result; a trailing % or + is raised and smaller, as on the service cards */
 .csn{display:flex;align-items:flex-start;font-size:44px;font-weight:800;line-height:44px;letter-spacing:-.04em}
 .csn b{font-weight:inherit}
@@ -568,7 +568,7 @@ button,input,select{font-family:inherit}
 #services4 .s4client{margin-top:6px;font-size:14px;color:#7A859E}
 #services4 .s4d{margin-top:20px;font-size:15px;line-height:1.5;color:#34425E}
 .s4tags{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}
-.s4tags li{border-radius:99px;background:#EEEEF2;padding:8px 14px;font-size:13px;font-weight:600}
+.s4tags li{border-radius:99px;background:#EEEEF2;padding:8px 14px;font-size:13px;font-weight:600;max-height:24px;display:flex;align-items:center}
 #services4 .mcta{flex:none;margin-top:24px;box-shadow:none}
 .s4res{display:flex;flex-direction:column;align-items:flex-start;gap:6px;align-self:stretch;padding:16px 0 14px;border-bottom:1px solid rgba(255,255,255,.22)}
 .s4res .s4n{font-size:clamp(32px,2.8vw,44px);font-weight:700;line-height:1;letter-spacing:-.04em}
@@ -720,3 +720,25 @@ button,input,select{font-family:inherit}
 @media (min-width:1025px) and (min-height:861px){#s4row{height:clamp(500px,calc(100vh - 320px),640px)}}
 /* more air between the two lines of the services headline */
 #services4 h2.heading{line-height:1.25}
+/* keep "Bring" on the first line; narrower screens wrap on their own */
+#services4 h2.heading{max-width:none}
+@media (max-width:640px){
+  #services4 h2.heading{max-width:20em}
+  .s4br{display:none}
+}
+/* below 1680px: tighter text and buttons */
+@media (max-width:1679px){
+  #hero .heading-hero{margin-bottom:8px}
+  #services4 .s4in h3{font-size:20px}
+  #services4 .s4client{font-size:12px}
+  #services4 .s4d,#proof .rvn .rr{font-size:14px;line-height:1.4}
+  #services4 .s4res .s4n{font-size:28px}
+  #services4 .s4l{font-size:13px}
+  #work #bgrid .csn{font-size:28px;line-height:1}
+  #work #bgrid .csr{font-size:13px}
+  #work .csa{width:40px;height:40px}
+  #work .wseg button{max-height:40px}
+  #work #bmore{max-height:40px}
+  #nav .ch-contact a.cp{font-size:14px;font-weight:600}
+  #start .sfoot{font-size:12px;line-height:1.4}
+}
