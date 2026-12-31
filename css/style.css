@@ -692,6 +692,10 @@ button,input,select{font-family:inherit}
   .tp a.mcta{font-size:14px}
   #services4 .s4l{min-height:44px;margin-block:-10px}
 }
+/* phones: icon-only Call and Email are 44px circles */
+@media (max-width:520px){
+  #nav .ch-contact a.cp{justify-content:center;width:44px;height:44px;padding:0}
+}
 /* narrow phones: a slightly smaller main button, so it keeps air on both sides */
 @media (max-width:400px){
   .chbtn{gap:12px;padding:6px 6px 6px 22px;font-size:15px}
@@ -720,6 +724,22 @@ button,input,select{font-family:inherit}
 @media (min-width:1025px) and (min-height:861px){#s4row{height:clamp(500px,calc(100vh - 320px),640px)}}
 /* more air between the two lines of the services headline */
 #services4 h2.heading{line-height:1.25}
+/* case study popup */
+html:has(.cspop[open]){overflow:hidden;scrollbar-gutter:stable}
+.cspop{width:min(1200px,calc(100vw - 48px));height:calc(100vh - 48px);height:calc(100dvh - 48px);max-width:none;max-height:none;padding:0;border:0;border-radius:20px;overflow:hidden;background:#fff;color:#010f2b}
+.cspop[open]{display:flex;flex-direction:column}
+.cspop::backdrop{background:rgba(1,15,43,.72)}
+.cspop-bar{display:flex;align-items:center;gap:16px;padding:12px 12px 12px 24px;border-bottom:1px solid #E3E7F0}
+.cspop-bar p{flex:1;min-width:0;margin:0;font-size:16px;font-weight:700;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.cspop-x{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#EEEEF2;color:#010f2b;cursor:pointer}
+.cspop-body{flex:1;min-height:0}
+.cspop-body iframe{display:block;width:100%;height:100%;border:0}
+.cspop-msg{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;height:100%;padding:24px;text-align:center}
+.cspop-msg p{max-width:28em;margin:0;font-size:16px;line-height:1.5}
+.cspop-go{display:inline-flex;align-items:center;min-height:44px;padding:0 24px;border-radius:99px;background:#0033fe;color:#fff;font-weight:600;text-decoration:none}
+@media (max-width:640px){
+  .cspop{width:100vw;height:100vh;height:100dvh;border-radius:0}
+}
 /* keep "Bring" on the first line; narrower screens wrap on their own */
 #services4 h2.heading{max-width:none}
 @media (max-width:640px){

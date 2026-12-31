@@ -108,6 +108,7 @@ if(!reduce){
   SM.on=true;SM.cur=SM.target=scrollY;
   addEventListener('wheel',e=>{
     if(e.ctrlKey||e.defaultPrevented||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+    if(document.querySelector('dialog[open]')){e.preventDefault();return;}
     for(let n=e.target;n&&n!==document.body;n=n.parentElement){if(n.hasAttribute&&n.hasAttribute('data-lenis-prevent'))return;const t=n.tagName;if(t==='TEXTAREA'||t==='SELECT')return;}
     e.preventDefault();
     const m=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1;
@@ -342,7 +343,7 @@ const SV=[
   const diag=arrowSVG(18,'M16.0037 9.41421L7.39712 18.0208L5.98291 16.6066L14.5895 8H7.00373V6H18.0037V17H16.0037V9.41421Z');
   /* 200+ was supplied for this card: confirm the figure before the page goes live */
   end.innerHTML='<img class="art" loading="lazy" decoding="async" draggable="false" width="620" height="860" alt="" src="img/team/talents.webp"><b>200+</b><p>digital marketing experts ready to join your team.</p>'
-    +'<a class="mcta" href="https://trials.virtualemployee.com/" draggable="false">'+roll('Browse All Talents')+slide(diag)+'</a>';
+    +'<a class="mcta" href="https://trials.virtualemployee.com/" draggable="false">'+roll('Browse All Talent')+slide(diag)+'</a>';
   track.appendChild(end);
 
   const max=()=>track.scrollWidth-track.clientWidth;
@@ -362,6 +363,39 @@ const SV=[
   addEventListener('pointermove',e=>{if(x0===null)return;const d=e.clientX-x0;if(Math.abs(d)>5){moved=true;track.classList.add('drag');}if(moved)track.scrollLeft=s0-d;});
   addEventListener('pointerup',()=>{x0=null;track.classList.remove('drag');});
   track.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false;}},true);
+})();
+
+/* ================= case study popup ================= */
+(function(){
+  if(!window.HTMLDialogElement)return;   // very old browsers keep the new-tab link
+  const SITE='https://www.virtualemployee.com';
+  const pop=document.createElement('dialog');
+  pop.className='cspop';pop.setAttribute('aria-labelledby','cspopt');
+  pop.innerHTML='<div class="cspop-bar"><p id="cspopt"></p><button type="button" class="cspop-x" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="cspop-body"></div>';
+  document.body.appendChild(pop);
+  const title=pop.querySelector('#cspopt'),body=pop.querySelector('.cspop-body');
+  document.addEventListener('click',e=>{
+    const a=e.target.closest&&e.target.closest('a.cs,a.s4l');
+    if(!a||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+    e.preventDefault();
+    const d=D.find(x=>a.href.endsWith('/'+x[0]+'/'));
+    title.textContent=d?d[1]+' Case Study':'Case Study';
+    // the site only lets its own pages frame it (X-Frame-Options: SAMEORIGIN)
+    // on this machine, .claude/serve.js relays the page under /__case so it can be framed
+    const local=location.hostname==='localhost'||location.hostname==='127.0.0.1';
+    if(location.origin===SITE||local){
+      const f=document.createElement('iframe');f.src=local?'/__case'+new URL(a.href).pathname:a.href;f.title=title.textContent;
+      body.replaceChildren(f);
+    }else{
+      body.innerHTML='<div class="cspop-msg"><p>This case study can only be shown here when this page is on virtualemployee.com.</p><a class="cspop-go" target="_blank" rel="noopener">Open Case Study</a></div>';
+      body.querySelector('a').href=a.href;
+    }
+    SM.target=SM.cur=scrollY;
+    pop.showModal();
+  });
+  pop.querySelector('.cspop-x').addEventListener('click',()=>pop.close());
+  pop.addEventListener('click',e=>{if(e.target===pop)pop.close();});   // backdrop
+  pop.addEventListener('close',()=>body.replaceChildren());
 })();
 
 /* ================= start ================= */
